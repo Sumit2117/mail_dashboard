@@ -1,0 +1,250 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Mail Dashboard — Send emails directly from your browser">
+    <title>Mail Dashboard</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="{% static 'dashboard/css/style.css' %}">
+</head>
+
+<body>
+    <!-- Background Particles -->
+    <div class="bg-particles">
+        <div class="particle"></div>
+        <div class="particle"></div>
+        <div class="particle"></div>
+        <div class="particle"></div>
+        <div class="particle"></div>
+        <div class="particle"></div>
+    </div>
+
+    <!-- Connect Modal Overlay -->
+    <div class="modal-overlay" id="connect-modal">
+        <div class="modal-card">
+            <div class="modal-header">
+                <div class="modal-icon">
+                    <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                        stroke-linecap="round" stroke-linejoin="round">
+                        <rect x="3" y="11" width="18" height="11" rx="2" ry="2" />
+                        <path d="M7 11V7a5 5 0 0 1 10 0v4" />
+                    </svg>
+                </div>
+                <h2>Connect Your Email</h2>
+                <p class="modal-subtitle">Sign in to send emails directly from this dashboard.<br>Your credentials are
+                    stored in memory only — never saved to any file.</p>
+            </div>
+            <form id="connect-form" autocomplete="off">
+                <div class="form-group">
+                    <label for="connect-email">
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                            stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <rect x="2" y="4" width="20" height="16" rx="2" />
+                            <polyline points="22,4 12,13 2,4" />
+                        </svg>
+                        Email Address
+                    </label>
+                    <input type="email" id="connect-email" name="email"
+                        placeholder="you@gmail.com or you@outlook.com" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="connect-password">
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                            stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <rect x="3" y="11" width="18" height="11" rx="2" ry="2" />
+                            <path d="M7 11V7a5 5 0 0 1 10 0v4" />
+                        </svg>
+                        App Password
+                    </label>
+                    <input type="password" id="connect-password" name="password"
+                        placeholder="Your app password (not regular password)" required>
+                    <span class="form-hint">Gmail: <a href="https://myaccount.google.com/apppasswords"
+                            target="_blank">Generate App Password</a> &nbsp;|&nbsp; Outlook: Use your account
+                        password</span>
+                </div>
+
+                <div class="modal-error" id="connect-error" style="display: none;"></div>
+
+                <button type="submit" class="send-btn connect-btn" id="connect-btn">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                        stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M15 3h4a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-4" />
+                        <polyline points="10 17 15 12 10 7" />
+                        <line x1="15" y1="12" x2="3" y2="12" />
+                    </svg>
+                    <span>Connect</span>
+                    <div class="btn-loader" id="connect-loader"></div>
+                </button>
+            </form>
+
+            <div class="modal-providers">
+                <span>Supports</span>
+                <div class="provider-badges">
+                    <span class="provider-badge">Gmail</span>
+                    <span class="provider-badge">Outlook</span>
+                    <span class="provider-badge">Hotmail</span>
+                    <span class="provider-badge">Yahoo</span>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Main Container -->
+    <div class="app-container">
+
+        <!-- Header -->
+        <header class="app-header" id="app-header">
+            <div class="header-left">
+                <div class="logo-icon">
+                    <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                        stroke-linecap="round" stroke-linejoin="round">
+                        <rect x="2" y="4" width="20" height="16" rx="2" />
+                        <polyline points="22,4 12,13 2,4" />
+                    </svg>
+                </div>
+                <div class="header-title">
+                    <h1>Mail Dashboard</h1>
+                    <p class="header-subtitle">Send emails directly</p>
+                </div>
+            </div>
+            <div class="header-right">
+                <div class="connection-badge" id="connection-badge">
+                    <div class="status-dot" id="status-dot"></div>
+                    <div class="status-info">
+                        <span class="status-text" id="status-text">Not Connected</span>
+                        <span class="status-email" id="status-email"></span>
+                    </div>
+                </div>
+                <button class="connect-toggle-btn" id="connect-toggle-btn" title="Connect / Disconnect">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                        stroke-linecap="round" stroke-linejoin="round" id="connect-toggle-icon">
+                        <path d="M15 3h4a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-4" />
+                        <polyline points="10 17 15 12 10 7" />
+                        <line x1="15" y1="12" x2="3" y2="12" />
+                    </svg>
+                </button>
+            </div>
+        </header>
+
+        <!-- Main Content -->
+        <main class="main-content">
+
+            <!-- Compose Card -->
+            <section class="card compose-card" id="compose-card">
+                <div class="card-header">
+                    <div class="card-icon compose-icon">
+                        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                            stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M12 20h9" />
+                            <path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z" />
+                        </svg>
+                    </div>
+                    <h2>Compose Email</h2>
+                </div>
+
+                <form id="compose-form" autocomplete="off">
+                    <div class="form-group">
+                        <label for="recipient-email">
+                            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2" />
+                                <circle cx="12" cy="7" r="4" />
+                            </svg>
+                            Recipient
+                        </label>
+                        <input type="email" id="recipient-email" name="recipient"
+                            placeholder="Enter client email address..." required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="email-subject">
+                            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                <line x1="4" y1="9" x2="20" y2="9" />
+                                <line x1="4" y1="15" x2="20" y2="15" />
+                                <line x1="10" y1="3" x2="8" y2="21" />
+                                <line x1="16" y1="3" x2="14" y2="21" />
+                            </svg>
+                            Subject
+                        </label>
+                        <input type="text" id="email-subject" name="subject" placeholder="Email subject..." required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="email-body">
+                            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z" />
+                                <polyline points="14 2 14 8 20 8" />
+                                <line x1="16" y1="13" x2="8" y2="13" />
+                                <line x1="16" y1="17" x2="8" y2="17" />
+                                <polyline points="10 9 9 9 8 9" />
+                            </svg>
+                            Message
+                        </label>
+                        <textarea id="email-body" name="body" placeholder="Write your message here..." rows="8"
+                            required></textarea>
+                    </div>
+
+                    <button type="submit" class="send-btn" id="send-btn">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                            stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <line x1="22" y1="2" x2="11" y2="13" />
+                            <polygon points="22 2 15 22 11 13 2 9 22 2" />
+                        </svg>
+                        <span>Send Email</span>
+                        <div class="btn-loader" id="btn-loader"></div>
+                    </button>
+                </form>
+            </section>
+
+            <!-- History Card -->
+            <section class="card history-card" id="history-card">
+                <div class="card-header">
+                    <div class="card-icon history-icon">
+                        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                            stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <circle cx="12" cy="12" r="10" />
+                            <polyline points="12 6 12 12 16 14" />
+                        </svg>
+                    </div>
+                    <h2>Sent History</h2>
+                    <button class="refresh-btn" id="refresh-history-btn" title="Refresh History">
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                            stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <polyline points="23 4 23 10 17 10" />
+                            <polyline points="1 20 1 14 7 14" />
+                            <path d="M3.51 9a9 9 0 0 1 14.85-3.36L23 10M1 14l4.64 4.36A9 9 0 0 0 20.49 15" />
+                        </svg>
+                    </button>
+                </div>
+                <div class="history-list" id="history-list">
+                    <div class="empty-state" id="empty-state">
+                        <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                            stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                            <rect x="2" y="4" width="20" height="16" rx="2" />
+                            <polyline points="22,4 12,13 2,4" />
+                        </svg>
+                        <p>No emails sent yet</p>
+                        <span>Compose your first email above</span>
+                    </div>
+                </div>
+            </section>
+
+        </main>
+    </div>
+
+    <!-- Toast Container -->
+    <div class="toast-container" id="toast-container"></div>
+
+    <script src="{% static 'dashboard/js/app.js' %}"></script>
+</body>
+
+</html>

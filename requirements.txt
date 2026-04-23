@@ -1,0 +1,4 @@
+django>=5.0
+python-dotenv>=1.0
+django-ratelimit>=4.0
+cryptography>=42.0
